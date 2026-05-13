@@ -1,230 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote for Mufeedah Danjuma</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+    *, *::before, *::after { box-sizing: border-box; }
 
-  .muf-wrap {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
-    background: #0a0a0f;
-    position: relative;
-    overflow: hidden;
-    font-family: 'DM Sans', sans-serif;
-  }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+    }
 
-  .muf-bg-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.18;
-    pointer-events: none;
-  }
-  .muf-bg-orb.orb1 { width: 400px; height: 400px; background: #d4af37; top: -100px; left: -100px; }
-  .muf-bg-orb.orb2 { width: 300px; height: 300px; background: #7c3aed; bottom: -60px; right: -60px; }
-  .muf-bg-orb.orb3 { width: 200px; height: 200px; background: #d4af37; bottom: 30%; right: 10%; opacity: 0.08; }
+    .muf-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 5vw, 2rem) clamp(1rem, 5vw, 1.5rem);
+      background: #0a0a0f;
+      position: relative;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
 
-  .muf-card {
-    position: relative;
-    z-index: 1;
-    max-width: 400px;
-    width: 100%;
-    background: rgba(255,255,255,0.03);
-    border: 0.5px solid rgba(212,175,55,0.25);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    text-align: center;
-  }
+    .muf-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .muf-bg-orb.orb1 { width: clamp(200px, 50vw, 400px); height: clamp(200px, 50vw, 400px); background: #d4af37; top: -100px; left: -100px; }
+    .muf-bg-orb.orb2 { width: clamp(150px, 35vw, 300px); height: clamp(150px, 35vw, 300px); background: #7c3aed; bottom: -60px; right: -60px; }
+    .muf-bg-orb.orb3 { width: clamp(100px, 25vw, 200px); height: clamp(100px, 25vw, 200px); background: #d4af37; bottom: 30%; right: 10%; opacity: 0.08; }
 
-  .muf-crown {
-    font-size: 28px;
-    margin-bottom: 0.5rem;
-    letter-spacing: 6px;
-    opacity: 0.7;
-  }
+    .muf-card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 420px);
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(212,175,55,0.25);
+      border-radius: clamp(16px, 4vw, 24px);
+      padding: clamp(1.5rem, 6vw, 2.5rem) clamp(1.25rem, 5vw, 2rem);
+      text-align: center;
+    }
 
-  .muf-photo-ring {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 1.5rem;
-  }
+    .muf-crown {
+      font-size: clamp(20px, 5vw, 28px);
+      margin-bottom: 0.5rem;
+      letter-spacing: 6px;
+      opacity: 0.7;
+    }
 
-  .muf-photo-ring::before {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    background: conic-gradient(#d4af37, #f5d06e, #b8860b, #d4af37);
-    z-index: 0;
-  }
+    .muf-photo-ring {
+      position: relative;
+      display: inline-block;
+      margin-bottom: clamp(1rem, 4vw, 1.5rem);
+    }
 
-  .muf-photo-ring::after {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    background: #0a0a0f;
-    z-index: 1;
-  }
+    .muf-photo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(#d4af37, #f5d06e, #b8860b, #d4af37);
+      z-index: 0;
+    }
 
-  .muf-photo {
-    position: relative;
-    z-index: 2;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-  }
+    .muf-photo-ring::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: #0a0a0f;
+      z-index: 1;
+    }
 
-  .muf-photo-placeholder {
-    position: relative;
-    z-index: 2;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 56px;
-    font-family: 'Playfair Display', serif;
-    color: #d4af37;
-    font-weight: 700;
-  }
-  
-  .muf-photo {
+    .muf-photo {
       position: relative;
       z-index: 2;
-      width: 150px;
-      height: 150px;
+      width: clamp(110px, 32vw, 150px);
+      height: clamp(110px, 32vw, 150px);
       border-radius: 50%;
       object-fit: cover;
       display: block;
     }
-    
-  .muf-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: #f0d060;
-    margin: 0 0 0.25rem;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-  }
 
-  .muf-season {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    margin: 0 0 2rem;
-  }
+    .muf-photo-placeholder {
+      position: relative;
+      z-index: 2;
+      width: clamp(110px, 32vw, 150px);
+      height: clamp(110px, 32vw, 150px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(36px, 10vw, 56px);
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      font-weight: 700;
+    }
 
-  .muf-divider {
-    width: 60px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #d4af37, transparent);
-    margin: 0 auto 2rem;
-  }
+    .muf-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 6.5vw, 28px);
+      font-weight: 900;
+      color: #f0d060;
+      margin: 0 0 0.25rem;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
 
-  .muf-vote-btn {
-    display: block;
-    width: 100%;
-    padding: 15px 24px;
-    background: linear-gradient(135deg, #b8860b, #f0d060, #b8860b);
-    background-size: 200% 100%;
-    color: #0a0a0f;
-    text-decoration: none;
-    border-radius: 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    transition: background-position 0.4s, transform 0.15s;
-    box-sizing: border-box;
-  }
+    .muf-season {
+      font-size: clamp(10px, 2.8vw, 12px);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin: 0 0 clamp(1.25rem, 4vw, 2rem);
+    }
 
-  .muf-vote-btn:hover {
-    background-position: 100% 0;
-    transform: translateY(-2px);
-  }
+    .muf-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 0 auto clamp(1.25rem, 4vw, 2rem);
+    }
 
-  .muf-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
+    .muf-vote-btn {
+      display: block;
+      width: 100%;
+      padding: clamp(13px, 3.5vw, 15px) 24px;
+      background: linear-gradient(135deg, #b8860b, #f0d060, #b8860b);
+      background-size: 200% 100%;
+      color: #0a0a0f;
+      text-decoration: none;
+      border-radius: clamp(10px, 3vw, 14px);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(13px, 3.5vw, 15px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: clamp(0.6rem, 2.5vw, 1rem);
+      transition: background-position 0.4s, transform 0.15s;
+    }
 
-  .muf-ghost-btn {
-    display: block;
-    padding: 12px;
-    background: transparent;
-    border: 0.5px solid rgba(212,175,55,0.3);
-    color: rgba(212,175,55,0.75);
-    text-decoration: none;
-    border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
-    box-sizing: border-box;
-    text-align: center;
-  }
+    .muf-vote-btn:hover {
+      background-position: 100% 0;
+      transform: translateY(-2px);
+    }
 
-  .muf-ghost-btn:hover {
-    border-color: #d4af37;
-    background: rgba(212,175,55,0.07);
-    color: #f0d060;
-    transform: translateY(-1px);
-  }
+    .muf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(6px, 2vw, 10px);
+      margin-bottom: clamp(6px, 2vw, 10px);
+    }
 
-  .muf-share-btn {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 0.5px solid rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.35);
-    border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 400;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    box-sizing: border-box;
-  }
+    .muf-ghost-btn {
+      display: block;
+      padding: clamp(10px, 3vw, 12px);
+      background: transparent;
+      border: 0.5px solid rgba(212,175,55,0.3);
+      color: rgba(212,175,55,0.75);
+      text-decoration: none;
+      border-radius: clamp(8px, 2.5vw, 12px);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: clamp(11px, 3vw, 13px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+      text-align: center;
+    }
 
-  .muf-share-btn:hover {
-    border-color: rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.55);
-  }
+    .muf-ghost-btn:hover {
+      border-color: #d4af37;
+      background: rgba(212,175,55,0.07);
+      color: #f0d060;
+      transform: translateY(-1px);
+    }
 
-  .muf-dots {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 2rem;
-  }
+    .muf-share-btn {
+      display: block;
+      width: 100%;
+      padding: clamp(10px, 3vw, 12px);
+      background: transparent;
+      border: 0.5px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.35);
+      border-radius: clamp(8px, 2.5vw, 12px);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(10px, 2.8vw, 12px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
 
-  .muf-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: rgba(212,175,55,0.3);
-  }
-  .muf-dot.active { background: #d4af37; width: 16px; border-radius: 2px; }
-</style>
+    .muf-share-btn:hover {
+      border-color: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.55);
+    }
 
+    .muf-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    .muf-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.3);
+    }
+    .muf-dot.active { background: #d4af37; width: 16px; border-radius: 2px; }
+  </style>
+</head>
+<body>
 <div class="muf-wrap">
   <div class="muf-bg-orb orb1"></div>
   <div class="muf-bg-orb orb2"></div>
@@ -234,8 +235,8 @@
     <div class="muf-crown">♛ ♛ ♛</div>
 
     <div class="muf-photo-ring">
-      <img src="profile-pic.jpg" 
-           alt="Mufeedah Danjuma" 
+      <img src="profile-pic.jpg"
+           alt="Mufeedah Danjuma"
            class="muf-photo">
     </div>
 
@@ -265,3 +266,5 @@
     </div>
   </div>
 </div>
+</body>
+</html>
